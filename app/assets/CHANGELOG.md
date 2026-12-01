@@ -1,3 +1,7 @@
+## 1.19.1 (2026-12-01)
+
+- feat: open the save folder automatically after receiving files (can be turned off in settings)
+
 ## 1.19.0 (2026-11-23)
 
 - feat: make sending checksums opt-in (@Tienisto)
