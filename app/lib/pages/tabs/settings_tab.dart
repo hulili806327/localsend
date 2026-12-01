@@ -270,6 +270,14 @@ class SettingsTab extends StatelessWidget {
                     await ref.notifier(settingsProvider).setAutoFinish(b);
                   },
                 ),
+                if (checkPlatformIsDesktop())
+                  _BooleanEntry(
+                    label: t.settingsTab.receive.openFolderAfterReceive,
+                    value: vm.settings.openFolderAfterReceive,
+                    onChanged: (b) async {
+                      await ref.notifier(settingsProvider).setOpenFolderAfterReceive(b);
+                    },
+                  ),
                 _BooleanEntry(
                   label: t.settingsTab.receive.saveToHistory,
                   value: vm.settings.saveToHistory,

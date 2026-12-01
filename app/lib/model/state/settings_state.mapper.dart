@@ -105,6 +105,12 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
     'autoFinish',
     _$autoFinish,
   );
+  static bool _$openFolderAfterReceive(SettingsState v) =>
+      v.openFolderAfterReceive;
+  static const Field<SettingsState, bool> _f$openFolderAfterReceive = Field(
+    'openFolderAfterReceive',
+    _$openFolderAfterReceive,
+  );
   static bool _$minimizeToTray(SettingsState v) => v.minimizeToTray;
   static const Field<SettingsState, bool> _f$minimizeToTray = Field(
     'minimizeToTray',
@@ -194,6 +200,7 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
     #quickSaveFromFavorites: _f$quickSaveFromFavorites,
     #receivePin: _f$receivePin,
     #autoFinish: _f$autoFinish,
+    #openFolderAfterReceive: _f$openFolderAfterReceive,
     #minimizeToTray: _f$minimizeToTray,
     #https: _f$https,
     #sendMode: _f$sendMode,
@@ -229,6 +236,7 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
       quickSaveFromFavorites: data.dec(_f$quickSaveFromFavorites),
       receivePin: data.dec(_f$receivePin),
       autoFinish: data.dec(_f$autoFinish),
+      openFolderAfterReceive: data.dec(_f$openFolderAfterReceive),
       minimizeToTray: data.dec(_f$minimizeToTray),
       https: data.dec(_f$https),
       sendMode: data.dec(_f$sendMode),
@@ -330,6 +338,7 @@ abstract class SettingsStateCopyWith<$R, $In extends SettingsState, $Out>
     bool? quickSaveFromFavorites,
     String? receivePin,
     bool? autoFinish,
+    bool? openFolderAfterReceive,
     bool? minimizeToTray,
     bool? https,
     SendMode? sendMode,
@@ -393,6 +402,7 @@ class _SettingsStateCopyWithImpl<$R, $Out>
     bool? quickSaveFromFavorites,
     Object? receivePin = $none,
     bool? autoFinish,
+    bool? openFolderAfterReceive,
     bool? minimizeToTray,
     bool? https,
     SendMode? sendMode,
@@ -427,6 +437,8 @@ class _SettingsStateCopyWithImpl<$R, $Out>
         #quickSaveFromFavorites: quickSaveFromFavorites,
       if (receivePin != $none) #receivePin: receivePin,
       if (autoFinish != null) #autoFinish: autoFinish,
+      if (openFolderAfterReceive != null)
+        #openFolderAfterReceive: openFolderAfterReceive,
       if (minimizeToTray != null) #minimizeToTray: minimizeToTray,
       if (https != null) #https: https,
       if (sendMode != null) #sendMode: sendMode,
@@ -468,6 +480,10 @@ class _SettingsStateCopyWithImpl<$R, $Out>
     ),
     receivePin: data.get(#receivePin, or: $value.receivePin),
     autoFinish: data.get(#autoFinish, or: $value.autoFinish),
+    openFolderAfterReceive: data.get(
+      #openFolderAfterReceive,
+      or: $value.openFolderAfterReceive,
+    ),
     minimizeToTray: data.get(#minimizeToTray, or: $value.minimizeToTray),
     https: data.get(#https, or: $value.https),
     sendMode: data.get(#sendMode, or: $value.sendMode),

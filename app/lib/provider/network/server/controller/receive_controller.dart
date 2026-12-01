@@ -23,6 +23,7 @@ import 'package:localsend_app/provider/selection/selected_receiving_files_provid
 import 'package:localsend_app/provider/selection/selected_sending_files_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/native/directories.dart';
+import 'package:localsend_app/util/native/open_folder.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/native/tray_helper.dart';
 import 'package:localsend_app/widget/dialogs/open_file_dialog.dart';
@@ -48,6 +49,11 @@ final _logger = Logger('ReceiveController');
 /// the events handled here.
 class ReceiveController {
   final ServerUtils server;
+
+  /// Session ids whose destination folder has already been opened automatically.
+  /// A session that finished with errors can be resumed by the sender, which would
+  /// otherwise open the folder a second time.
+  final Set<String> _openedDestinationFolders = {};
 
   ReceiveController(this.server);
 
@@ -411,6 +417,7 @@ class ReceiveController {
           ),
         ),
       );
+      _openDestinationFolderAfterReceive(session);
       final settings = server.ref.read(settingsProvider);
       // Only auto-close fully successful sessions: a failed file may still be
       // retried by the sender (e.g. after a checksum mismatch), which requires
@@ -446,6 +453,37 @@ class ReceiveController {
       }
       _logger.info('Received all files.');
     }
+  }
+
+  /// Opens the destination folder after a receive session finished, if the user enabled it.
+  ///
+  /// Only desktop platforms are supported: on mobile there is no folder to open in a file manager,
+  /// and on Android the files may end up in the gallery instead of a visible directory.
+  /// Message requests are skipped because the content is shown in the app, not saved for the user to browse.
+  void _openDestinationFolderAfterReceive(ReceiveSessionState session) {
+    if (!server.ref.read(settingsProvider).openFolderAfterReceive) {
+      return;
+    }
+    if (!checkPlatformIsDesktop()) {
+      return;
+    }
+    if (session.isMessageRequest) {
+      return;
+    }
+    if (!_openedDestinationFolders.add(session.sessionId)) {
+      return; // the folder was already opened for this session
+    }
+
+    final directory = session.destinationDirectory;
+    if (directory.isEmpty) {
+      return;
+    }
+
+    unawaited(
+      openFolder(folderPath: directory).catchError((Object e) {
+        _logger.warning('Failed to open destination folder after receiving', e);
+      }),
+    );
   }
 
   /// An upload session ended on the Rust server.
